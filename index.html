@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FSHbone</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "mermaid": "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs",
+    "@mermaid-js/layout-elk": "https://cdn.jsdelivr.net/npm/@mermaid-js/layout-elk@1/dist/mermaid-layout-elk.esm.min.mjs",
+    "antlr4": "https://esm.sh/antlr4@4.13.2",
+    "fsh-sushi/dist/import/generated/FSHLexer.js": "https://esm.sh/fsh-sushi@3.21.1/dist/import/generated/FSHLexer.js",
+    "fsh-sushi/dist/import/generated/FSHParser.js": "https://esm.sh/fsh-sushi@3.21.1/dist/import/generated/FSHParser.js"
+  }
+}
+</script>
+<script type="module" src="src/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="row">
+    <a id="brand" href="https://github.com/healthinal/fshbone"><img src="logo.svg" alt="">FSHbone</a>
+    <span>GitHub</span>
+    <span class="combo"><input id="repo" type="text" placeholder="owner/repo" spellcheck="false" autocomplete="off"><div id="repo-menu" class="menu" hidden></div></span>
+    <span>Branch</span>
+    <span class="combo"><input id="branch" type="text" placeholder="default" spellcheck="false" autocomplete="off"><div id="branch-menu" class="menu" hidden></div></span>
+    <button id="load">Load</button>
+    <label>or <input id="folder" type="file" webkitdirectory multiple></label>
+    <span id="status"></span>
+  </div>
+  <div class="row">
+    <button id="home">Overview</button>
+    <label>Start <input id="name" type="text" list="names" spellcheck="false"></label>
+    <datalist id="names"></datalist>
+    <label>Show
+      <select id="mode">
+        <option value="deps">what it is built from</option>
+        <option value="usedby">what uses it</option>
+        <option value="both">both</option>
+      </select>
+    </label>
+    <label>Depth <input id="depth" type="number" min="1" placeholder="all"></label>
+    <label><input id="refs" type="checkbox"> References <span id="refs-count" title="Links this option adds to the current diagram"></span></label>
+    <label><input id="profiles" type="checkbox"> Profiles <span id="profiles-count" title="Links this option adds to the current diagram"></span></label>
+    <label><input id="files" type="checkbox" checked> Group by file</label>
+    <span id="legend"><span style="background:#dbeafe;border-color:#1d4ed8">#example</span><span style="background:#f1f5f9;border-color:#64748b">#inline</span><span style="background:#fef3c7;border-color:#b45309;border-radius:9px">RuleSet</span><span style="background:#dcfce7;border-color:#15803d">Profile etc.</span></span>
+    <span id="count"></span>
+  </div>
+</header>
+<main>
+  <div id="graph"></div>
+  <aside id="side"></aside>
+  <div id="loader" hidden>
+    <svg viewBox="0 0 120 80" width="180" aria-hidden="true">
+      <g stroke="#0f172a" stroke-width="3" stroke-linecap="round" fill="none">
+        <path d="M12 26 L24 40 L12 54"/>
+        <path d="M24 40 H86"/>
+        <path d="M38 40 L32 24 M38 40 L32 56 M54 40 L48 20 M54 40 L48 60 M70 40 L64 24 M70 40 L64 56"/>
+      </g>
+      <g class="ribs" fill="#f97316">
+        <circle cx="32" cy="24" r="4"/><circle cx="32" cy="56" r="4"/>
+        <circle cx="48" cy="20" r="4"/><circle cx="48" cy="60" r="4"/>
+        <circle cx="64" cy="24" r="4"/><circle cx="64" cy="56" r="4"/>
+      </g>
+      <path d="M84 40 Q96 22 112 40 Q96 58 84 40 Z" fill="#0f172a"/>
+      <circle cx="101" cy="37" r="2.5" fill="#fff"/>
+    </svg>
+    <p id="loader-text"></p>
+  </div>
+</main>
+</body>
+</html>
